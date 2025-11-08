@@ -1,0 +1,14 @@
+spring:
+  application:
+    name: spring-cloud-stream-consumer
+
+  cloud:
+    stream:
+      bindings:
+        input:
+          destination: javatechie-stream
+          group: book-consumer-group
+          content-type: application/json     # 👈 this is CRUCIAL
+      kafka:
+        binder:
+          brokers: localhost:9092

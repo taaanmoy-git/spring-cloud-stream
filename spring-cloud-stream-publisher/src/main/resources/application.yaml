@@ -1,0 +1,14 @@
+spring:
+  application:
+    name: spring-cloud-stream-publisher
+
+  cloud:
+    stream:
+      default-binder: kafka
+      bindings:
+        output:                       # must match @EnableBinding(Source.class)
+          destination: javatechie-stream
+      kafka:
+        binder:
+          brokers: localhost:9092      # Kafka broker
+          auto-create-topics: true
